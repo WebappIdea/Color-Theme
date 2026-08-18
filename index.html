@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0711" />
+  <title>Color Theme Thai — Color Palette Playground</title>
+  <meta name="description" content="Color Theme Thai — เครื่องมือสร้าง Color Palette ภาษาไทยแบบ Interactive" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      color-scheme: dark;
+      --bg: #09060d;
+      --surface: rgba(255,255,255,.055);
+      --surface-strong: rgba(255,255,255,.085);
+      --line: rgba(255,255,255,.11);
+      --text: #f7f2fb;
+      --muted: #a89daf;
+      --accent: #A542D7;
+      --accent2: #FF5AA5;
+      --shadow: 0 24px 80px rgba(0,0,0,.28);
+    }
+    html:not(.dark){
+      color-scheme: light;
+      --bg: #f6f3f8;
+      --surface: rgba(255,255,255,.72);
+      --surface-strong: rgba(255,255,255,.9);
+      --line: rgba(42,20,52,.12);
+      --text: #211927;
+      --muted: #766a7d;
+      --shadow: 0 22px 70px rgba(55,35,67,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(165,66,215,.19), transparent 30%),
+        radial-gradient(circle at 100% 10%, rgba(255,90,165,.12), transparent 28%),
+        radial-gradient(circle at 45% 120%, rgba(92,99,255,.10), transparent 33%),
+        var(--bg);
+      color:var(--text);
+      font-family:'Noto Sans Thai',sans-serif;
+      transition:background .3s ease,color .3s ease;
+    }
+    .mono{font-family:'Roboto Mono',monospace}
+    .glass{
+      background:var(--surface);
+      border:1px solid var(--line);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      box-shadow:var(--shadow);
+    }
+    .glass-soft{
+      background:rgba(255,255,255,.035);
+      border:1px solid var(--line);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+    }
+    html:not(.dark) .glass-soft{background:rgba(255,255,255,.58)}
+    .lift{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+    .lift:hover{transform:translateY(-3px);border-color:rgba(192,106,231,.34);box-shadow:0 18px 55px rgba(81,35,102,.14)}
+    .accent-btn{
+      background:linear-gradient(135deg,#8b37c9,#A542D7 45%,#FF5AA5);
+      color:white;
+      box-shadow:0 10px 30px rgba(165,66,215,.25);
+    }
+    .accent-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    .ghost-btn{
+      background:rgba(255,255,255,.045);
+      border:1px solid var(--line);
+      color:var(--text);
+    }
+    html:not(.dark) .ghost-btn{background:rgba(255,255,255,.7)}
+    .ghost-btn:hover{border-color:rgba(165,66,215,.35);background:rgba(165,66,215,.08)}
+    .section-label{
+      display:flex;align-items:center;gap:.55rem;
+      font-family:'Roboto Mono',monospace;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      font-size:.72rem;
+      font-weight:600;
+      color:var(--muted)
+    }
+    .section-label::before{
+      content:"";
+      width:.55rem;height:.55rem;border-radius:999px;
+      background:linear-gradient(135deg,#b256e3,#ff66b0);
+      box-shadow:0 0 20px rgba(188,86,227,.85);
+    }
+    .input-shell{
+      background:rgba(255,255,255,.04);
+      border:1px solid var(--line);
+      color:var(--text);
+      outline:none;
+    }
+    html:not(.dark) .input-shell{background:rgba(255,255,255,.75)}
+    .input-shell:focus{border-color:rgba(165,66,215,.55);box-shadow:0 0 0 4px rgba(165,66,215,.11)}
+    .range{appearance:none;width:100%;height:7px;border-radius:999px;outline:none}
+    .range::-webkit-slider-thumb{
+      appearance:none;width:18px;height:18px;border-radius:999px;
+      background:white;border:3px solid #A542D7;
+      box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer
+    }
+    .range::-moz-range-thumb{
+      width:15px;height:15px;border-radius:999px;
+      background:white;border:3px solid #A542D7;cursor:pointer
+    }
+    #hueRange{background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+    .chip{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      transition:.2s ease;
+      color:var(--muted);
+    }
+    .chip:hover{transform:translateY(-1px);border-color:rgba(165,66,215,.4);color:var(--text);background:rgba(165,66,215,.08)}
+    .mode-btn.active,.preset-btn.active{
+      color:white;border-color:rgba(224,161,255,.38);
+      background:linear-gradient(135deg,rgba(165,66,215,.55),rgba(255,90,165,.33));
+      box-shadow:0 10px 26px rgba(126,51,157,.15)
+    }
+    .wheel{
+      width:min(280px,75vw);
+      aspect-ratio:1;border-radius:50%;
+      background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);
+      position:relative;
+      box-shadow:inset 0 0 35px rgba(0,0,0,.18),0 22px 55px rgba(0,0,0,.16);
+      cursor:crosshair;touch-action:none
+    }
+    .wheel::after{
+      content:"";position:absolute;inset:8%;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,.32) 35%,rgba(0,0,0,.48) 100%);
+      mix-blend-mode:soft-light;pointer-events:none
+    }
+    #wheelMarker{
+      position:absolute;width:24px;height:24px;border-radius:50%;
+      border:3px solid white;
+      box-shadow:0 0 0 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.35);
+      transform:translate(-50%,-50%);z-index:2;pointer-events:none
+    }
+    .palette-cell{
+      min-height:144px;position:relative;overflow:hidden;cursor:pointer;
+      transition:flex .25s ease,transform .22s ease,filter .22s ease
+    }
+    .palette-cell:hover{filter:brightness(1.06);transform:translateY(-2px)}
+    .palette-cell .hex-label{
+      position:absolute;left:14px;bottom:12px;
+      font-family:'Roboto Mono',monospace;font-weight:600;font-size:.82rem;
+      padding:.36rem .55rem;border-radius:.6rem;
+      backdrop-filter:blur(8px)
+    }
+    .codebox{
+      background:#0b0810;color:#e9dff0;border:1px solid rgba(255,255,255,.09);
+      font-family:'Roboto Mono',monospace;white-space:pre;overflow:auto
+    }
+    html:not(.dark) .codebox{background:#17111c;color:#f4ecf8}
+    .toast{
+      position:fixed;left:50%;bottom:28px;z-index:1000;
+      transform:translate(-50%,18px);opacity:0;
+      padding:.7rem 1rem;border-radius:999px;
+      background:rgba(15,10,19,.9);border:1px solid rgba(255,255,255,.14);
+      color:white;backdrop-filter:blur(14px);
+      box-shadow:0 12px 45px rgba(0,0,0,.26);
+      pointer-events:none;transition:.24s ease;font-size:.92rem
+    }
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .mini-scroll::-webkit-scrollbar{height:8px;width:8px}
+    .mini-scroll::-webkit-scrollbar-thumb{background:rgba(170,143,181,.26);border-radius:999px}
+    .saved-row{transition:.2s ease}
+    .saved-row:hover{border-color:rgba(165,66,215,.36);background:rgba(165,66,215,.05)}
+    .soft-divider{border-color:var(--line)}
+    .wcag-pass{color:#63d99b}
+    .wcag-fail{color:#ff7f9f}
+    @media(max-width:640px){
+      .palette-cell{min-height:96px}
+      .palette-cell .hex-label{left:8px;bottom:8px;font-size:.7rem}
+      header .brand-sub{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
+
+  <header class="sticky top-0 z-40 border-b soft-divider" style="background:color-mix(in srgb,var(--bg) 78%, transparent);backdrop-filter:blur(20px)">
+    <div class="max-w-[1500px] mx-auto px-4 md:px-6 py-3.5 flex items-center gap-3">
+      <div class="w-11 h-11 rounded-2xl grid place-items-center text-white font-extrabold mono shrink-0 shadow-lg" style="background:linear-gradient(135deg,#8135c3,#A542D7,#FF5AA5)">CTT</div>
+      <div class="min-w-0">
+        <h1 class="font-extrabold text-base md:text-lg leading-tight truncate">Color Theme Thai</h1>
+        <div class="brand-sub mono text-[10px] md:text-[11px] tracking-[.18em]" style="color:var(--muted)">COLOR PALETTE สีสวย ๆ</div>
+      </div>
+      <div class="ml-auto flex items-center gap-2">
+        <button id="themeToggle" class="ghost-btn rounded-xl px-3 py-2 text-sm transition" aria-label="สลับโหมดมืดสว่าง">☀️</button>
+        <button id="randomBtn" class="ghost-btn rounded-xl px-3 py-2 text-sm transition" aria-label="สุ่มสี">🎲 <span class="hidden sm:inline">สุ่มสี</span></button>
+        <button id="saveBtn" class="accent-btn rounded-xl px-3 md:px-4 py-2 text-sm font-semibold transition" aria-label="บันทึก Palette">💾 <span class="hidden sm:inline">บันทึก Palette</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1500px] mx-auto px-4 md:px-6 py-7 md:py-10">
+    <section class="mb-6 md:mb-8">
+      <div class="glass rounded-[28px] p-5 md:p-7 overflow-hidden relative">
+        <div class="absolute -top-24 -right-16 w-72 h-72 rounded-full blur-3xl opacity-20" style="background:#A542D7"></div>
+        <div class="relative grid lg:grid-cols-[1.15fr_.85fr] gap-5 items-center">
+          <div>
+            <div class="section-label mb-3">Palette Generator</div>
+            <h2 class="text-2xl md:text-4xl font-extrabold leading-tight">สร้างชุดสีจากคำอธิบาย<br class="hidden md:block">ภาษาไทยหรืออังกฤษ</h2>
+            <p class="mt-3 max-w-2xl text-sm md:text-base leading-7" style="color:var(--muted)">พิมพ์อารมณ์หรือโทนสีที่ต้องการ ระบบจะแปลงเป็นสีฐาน HSL แล้วสร้าง Harmony 5 สีให้อัตโนมัติ</p>
+          </div>
+          <div class="glass-soft rounded-2xl p-3 md:p-4">
+            <div class="flex gap-2">
+              <input id="promptInput" class="input-shell rounded-xl px-4 py-3 flex-1 min-w-0" placeholder="พิมพ์เช่น: โทนชมพู ละมุน, ม่วง เรียบหรู…" aria-label="คำอธิบายโทนสี">
+              <button id="generateBtn" class="accent-btn rounded-xl px-4 md:px-5 py-3 font-semibold whitespace-nowrap transition">สร้าง →</button>
+            </div>
+            <div id="suggestionChips" class="flex flex-wrap gap-2 mt-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid xl:grid-cols-[minmax(0,.92fr)_minmax(0,1.08fr)] gap-6">
+      <!-- LEFT -->
+      <section class="space-y-6">
+        <div class="glass rounded-[28px] p-5 md:p-6 lift">
+          <div class="section-label mb-5">Color Wheel + HSL</div>
+          <div class="grid md:grid-cols-[auto_1fr] gap-6 items-center">
+            <div class="flex justify-center">
+              <div id="colorWheel" class="wheel" role="slider" aria-label="วงล้อเลือก Hue" tabindex="0">
+                <div id="wheelMarker"></div>
+              </div>
+            </div>
+            <div class="space-y-5">
+              <div>
+                <div class="flex justify-between text-sm mb-2"><span>H — Hue</span><span id="hueValue" class="mono" style="color:var(--muted)">280°</span></div>
+                <input id="hueRange" class="range" type="range" min="0" max="360" value="280" />
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-2"><span>S — Saturation</span><span id="satValue" class="mono" style="color:var(--muted)">67%</span></div>
+                <input id="satRange" class="range" type="range" min="0" max="100" value="67" />
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-2"><span>L — Lightness</span><span id="lightValue" class="mono" style="color:var(--muted)">55%</span></div>
+                <input id="lightRange" class="range" type="range" min="0" max="100" value="55" />
+              </div>
+              <div class="grid grid-cols-[64px_1fr] gap-3">
+                <div id="baseSwatch" class="rounded-xl border soft-divider min-h-[48px]"></div>
+                <input id="hexInput" class="input-shell rounded-xl px-4 py-3 mono uppercase" value="#A542D7" maxlength="7" aria-label="ค่า HEX" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass rounded-[28px] p-5 md:p-6 lift">
+          <div class="section-label mb-4">Harmony Mode</div>
+          <div id="harmonyModes" class="grid grid-cols-2 md:grid-cols-3 gap-2"></div>
+        </div>
+
+        <div class="glass rounded-[28px] p-5 md:p-6 lift">
+          <div class="section-label mb-4">Color Values</div>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <button data-copy-value="hex" class="copy-value glass-soft rounded-2xl p-4 text-left hover:-translate-y-0.5 transition">
+              <div class="text-xs mono mb-2" style="color:var(--muted)">HEX</div>
+              <div id="hexValue" class="mono font-semibold">#A542D7</div>
+            </button>
+            <button data-copy-value="rgb" class="copy-value glass-soft rounded-2xl p-4 text-left hover:-translate-y-0.5 transition">
+              <div class="text-xs mono mb-2" style="color:var(--muted)">RGB</div>
+              <div id="rgbValue" class="mono font-semibold">rgb(...)</div>
+            </button>
+            <button data-copy-value="hsl" class="copy-value glass-soft rounded-2xl p-4 text-left hover:-translate-y-0.5 transition">
+              <div class="text-xs mono mb-2" style="color:var(--muted)">HSL</div>
+              <div id="hslValue" class="mono font-semibold">hsl(...)</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="glass rounded-[28px] p-5 md:p-6 lift">
+          <div class="section-label mb-4">Preset Library</div>
+          <div id="presetButtons" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </div>
+
+        <div class="glass rounded-[28px] p-5 md:p-6 lift">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="section-label">Saved Palettes</div>
+            <div id="savedCount" class="mono text-xs" style="color:var(--muted)">0 รายการ</div>
+          </div>
+          <h3 id="savedTitle" class="font-bold mb-3">⭐ รายการที่บันทึกไว้ (0)</h3>
+          <div id="savedList" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT -->
+      <section class="space-y-6">
+        <div class="glass rounded-[28px] p-5 md:p-6 lift">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <div class="section-label mb-2">Generated Palette</div>
+              <h3 class="font-bold text-xl">ชุดสีปัจจุบัน</h3>
+            </div>
+            <span id="modeBadge" class="mono text-xs px-3 py-1.5 rounded-full glass-soft">analogous</span>
+          </div>
+          <div id="paletteStrip" class="grid grid-cols-5 gap-2"></div>
+        </div>
+
+        <div class="glass rounded-[28px] p-5 md:p-6 lift">
+          <div class="section-label mb-4">Share Palette</div>
+          <div class="glass-soft rounded-2xl p-3">
+            <div class="flex gap-2">
+              <input id="shareLink" readonly class="input-shell rounded-xl px-3 py-2.5 flex-1 min-w-0 mono text-xs" aria-label="ลิงก์แชร์ Palette" />
+              <button id="copyShareBtn" class="ghost-btn rounded-xl px-4 py-2.5 text-sm font-semibold">📋 Copy</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2 mt-3">
+              <button id="lineShareBtn" class="rounded-xl px-4 py-3 text-white font-semibold transition hover:-translate-y-0.5" style="background:#06C755">LINE</button>
+              <button id="facebookShareBtn" class="rounded-xl px-4 py-3 text-white font-semibold transition hover:-translate-y-0.5" style="background:#1877F2">Facebook</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass rounded-[28px] p-5 md:p-6 lift">
+          <div class="section-label mb-4">Shades & Tints</div>
+          <div id="shadeStrip" class="grid grid-cols-11 gap-1.5"></div>
+          <p class="text-xs mt-3" style="color:var(--muted)">คลิกสีใดก็ได้เพื่อคัดลอก HEX ✓</p>
+        </div>
+
+        <div class="glass rounded-[28px] p-5 md:p-6 lift">
+          <div class="section-label mb-4">Contrast Checker — WCAG</div>
+          <div class="grid lg:grid-cols-2 gap-4">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="glass-soft rounded-2xl p-4">
+                <div class="text-xs mono mb-1" style="color:var(--muted)">VS WHITE</div>
+                <div id="whiteRatio" class="text-3xl font-extrabold mono">0.00</div>
+                <div id="whiteStatus" class="mt-2 text-sm"></div>
+              </div>
+              <div class="glass-soft rounded-2xl p-4">
+                <div class="text-xs mono mb-1" style="color:var(--muted)">VS BLACK</div>
+                <div id="blackRatio" class="text-3xl font-extrabold mono">0.00</div>
+                <div id="blackStatus" class="mt-2 text-sm"></div>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div id="whiteTextPreview" class="rounded-2xl p-5 flex items-center min-h-[112px] text-white font-semibold">ตัวอย่างข้อความสีขาว<br>บนพื้นสีปัจจุบัน</div>
+              <div id="blackTextPreview" class="rounded-2xl p-5 flex items-center min-h-[112px] text-black font-semibold">ตัวอย่างข้อความสีดำ<br>บนพื้นสีปัจจุบัน</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass rounded-[28px] p-5 md:p-6 lift">
+          <div class="section-label mb-4">UI Preview</div>
+          <div id="uiPreview" class="grid md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="glass rounded-[28px] p-5 md:p-6 lift">
+          <div class="section-label mb-4">Export</div>
+          <div id="exportTabs" class="flex flex-wrap gap-2 mb-3"></div>
+          <div class="relative">
+            <pre id="exportCode" class="codebox rounded-2xl p-4 min-h-[210px] text-xs md:text-sm mini-scroll"></pre>
+            <button id="copyExportBtn" class="absolute top-3 right-3 ghost-btn rounded-xl px-3 py-2 text-xs">คัดลอก</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="py-10 text-center text-xs mono" style="color:var(--muted)">COLOR THEME THAI · CTT · SINGLE FILE PALETTE PLAYGROUND</footer>
+  </main>
+
+<script>
+(() => {
+  'use strict';
+
+  // =========================
+  // สถานะหลักของแอป
+  // =========================
+  const state = {
+    h: 280,
+    s: 67,
+    l: 55,
+    mode: 'analogous',
+    palette: [],
+    source: 'generated',
+    exportType: 'css'
+  };
+
+  const STORAGE_KEY = 'ctt_saved_palettes_v1';
+  const THEME_KEY = 'ctt_theme_v1';
+
+  const $ = (id) => document.getElementById(id);
+  const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+  const wrapHue = (h) => ((h % 360) + 360) % 360;
+
+  // =========================
+  // ตัวช่วยแปลงสี
+  // =========================
+  function hslToRgb(h, s, l) {
+    h = wrapHue(h) / 360;
+    s = clamp(s, 0, 100) / 100;
+    l = clamp(l, 0, 100) / 100;
+    let r, g, b;
+
+    if (s === 0) {
+      r = g = b = l;
+    } else {
+      const hue2rgb = (p, q, t) => {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1/6) return p + (q - p) * 6 * t;
+        if (t < 1/2) return q;
+        if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+        return p;
+      };
+      const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+      const p = 2 * l - q;
+      r = hue2rgb(p, q, h + 1/3);
+      g = hue2rgb(p, q, h);
+      b = hue2rgb(p, q, h - 1/3);
+    }
+    return {
+      r: Math.round(r * 255),
+      g: Math.round(g * 255),
+      b: Math.round(b * 255)
+    };
+  }
+
+  function componentToHex(c) {
+    return c.toString(16).padStart(2, '0');
+  }
+
+  function hslToHex(h, s, l) {
+    const { r, g, b } = hslToRgb(h, s, l);
+    return '#' + componentToHex(r) + componentToHex(g) + componentToHex(b);
+  }
+
+  function hexToRgb(hex) {
+    let clean = String(hex).trim().replace('#', '');
+    if (clean.length === 3) clean = clean.split('').map(c => c + c).join('');
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
+    const num = parseInt(clean, 16);
+    return {
+      r: (num >> 16) & 255,
+      g: (num >> 8) & 255,
+      b: num & 255
+    };
+  }
+
+  function hexToHsl(hex) {
+    const rgb = hexToRgb(hex);
+    if (!rgb) return null;
+    let { r, g, b } = rgb;
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h = 0, s = 0;
+    const l = (max + min) / 2;
+    const d = max - min;
+
+    if (d !== 0) {
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch (max) {
+        case r: h = ((g - b) / d + (g < b ? 6 : 0)); break;
+        case g: h = ((b - r) / d + 2); break;
+        case b: h = ((r - g) / d + 4); break;
+      }
+      h *= 60;
+    }
+    return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
+  }
+
+  function getLuminance(hex) {
+    const rgb = hexToRgb(hex);
+    if (!rgb) return 0;
+    const vals = [rgb.r, rgb.g, rgb.b].map(v => {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * vals[0] + 0.7152 * vals[1] + 0.0722 * vals[2];
+  }
+
+  function getContrastRatio(hex1, hex2) {
+    const l1 = getLuminance(hex1);
+    const l2 = getLuminance(hex2);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function readableText(hex) {
+    return getContrastRatio(hex, '#000000') >= getContrastRatio(hex, '#ffffff') ? '#000000' : '#ffffff';
+  }
+
+  // =========================
+  // Harmony
+  // =========================
+  const harmonies = {
+    complementary: [0, 180, 0, 180, 0],
+    analogous: [-60, -30, 0, 30, 60],
+    triadic: [0, 120, 240, 120, 240],
+    'split comp': [0, 150, 210, 150, 210],
+    tetradic: [0, 60, 180, 240, 300],
+    monochromatic: [0, 0, 0, 0, 0]
+  };
+
+  function generatePalette() {
+    const offsets = harmonies[state.mode] || harmonies.analogous;
+    const colors = offsets.map((off, i) => {
+      if (state.mode === 'monochromatic') {
+        const lightSteps = [-25, -12, 0, 13, 26];
+        const satSteps = [-12, -4, 0, 4, 8];
+        return hslToHex(state.h, clamp(state.s + satSteps[i], 8, 100), clamp(state.l + lightSteps[i], 8, 94));
+      }
+      const lShift = [-9, 5, 0, 10, -2][i];
+      const sShift = [-3, 5, 0, -8, 6][i];
+      return hslToHex(wrapHue(state.h + off), clamp(state.s + sShift, 12, 100), clamp(state.l + lShift, 14, 88));
+    });
+
+    state.palette = colors;
+    state.source = 'generated';
+  }
+
+  function setBaseColor(h, s, l, regenerate = true) {
+    state.h = Math.round(wrapHue(Number(h)));
+    state.s = Math.round(clamp(Number(s), 0, 100));
+    state.l = Math.round(clamp(Number(l), 0, 100));
+    if (regenerate) generatePalette();
+    renderAll();
+  }
+
+  // =========================
+  // พิมพ์คำอธิบาย → HSL
+  // =========================
+  const keywordMap = [
+    { words: ['ชมพู','pink'], h:330, s:72, l:60 },
+    { words: ['ม่วง','purple','violet'], h:280, s:68, l:55 },
+    { words: ['เขียว','green'], h:130, s:56, l:44 },
+    { words: ['ฟ้า','sky','cyan','aqua'], h:198, s:72, l:55 },
+    { words: ['น้ำเงิน','blue'], h:220, s:72, l:48 },
+    { words: ['แดง','red'], h:0, s:76, l:52 },
+    { words: ['พีช','peach'], h:22, s:85, l:70 },
+    { words: ['ทอง','gold','golden'], h:45, s:78, l:54 },
+    { words: ['คอรัล','coral'], h:12, s:82, l:62 },
+    { words: ['ลาเวนเดอร์','lavender'], h:265, s:50, l:74 },
+    { words: ['ส้ม','orange'], h:30, s:83, l:55 },
+    { words: ['เหลือง','yellow'], h:55, s:84, l:58 },
+    { words: ['teal','เขียวน้ำทะเล'], h:175, s:58, l:43 }
+  ];
+
+  function interpretPrompt(text) {
+    const q = String(text || '').trim().toLowerCase();
+    let base = { h: state.h, s: state.s, l: state.l };
+
+    for (const item of keywordMap) {
+      if (item.words.some(w => q.includes(w))) {
+        base = { h:item.h, s:item.s, l:item.l };
+        break;
+      }
+    }
+
+    if (/พาสเทล|pastel|นุ่ม|soft|ละมุน|อ่อน/.test(q)) {
+      base.s = Math.min(base.s, 52);
+      base.l = Math.max(base.l, 73);
+    }
+    if (/หรู|เรียบหรู|luxury|elegant|premium/.test(q)) {
+      base.s = clamp(base.s - 8, 30, 80);
+      base.l = clamp(base.l - 10, 30, 62);
+    }
+    if (/ลึก|deep|navy|เข้ม/.test(q)) {
+      base.l = Math.min(base.l, 31);
+      base.s = Math.max(base.s, 62);
+    }
+    if (/สด|สดชื่น|vivid|bright|สดใส/.test(q)) {
+      base.s = Math.max(base.s, 78);
+      base.l = clamp(base.l + 4, 42, 66);
+    }
+    if (/จัดจ้าน|bold|neon/.test(q)) {
+      base.s = Math.max(base.s, 92);
+      base.l = clamp(base.l, 49, 61);
+    }
+    if (/วินเทจ|vintage|อบอุ่น|warm|earth/.test(q)) {
+      base.h = wrapHue(base.h - 10);
+      base.s = clamp(base.s - 24, 28, 62);
+      base.l = clamp(base.l + 3, 48, 68);
+    }
+    if (/ธรรมชาติ|natural|forest/.test(q)) {
+      base.h = 120;
+      base.s = 45;
+      base.l = 38;
+    }
+
+    return base;
+  }
+
+  // =========================
+  // Presets
+  // =========================
+  const presets = {
+    Sunset: ['#FF6B6B','#FF8E53','#FFB347','#C44569','#6C2B5A'],
+    Ocean: ['#023E8A','#0077B6','#00B4D8','#90E0EF','#CAF0F8'],
+    Berry: ['#3C096C','#7B2CBF','#C77DFF','#FF5DA2','#F72585'],
+    Forest: ['#1B4332','#2D6A4F','#40916C','#74C69D','#D8F3DC'],
+    Neon: ['#FF00E5','#8A2BE2','#00E5FF','#39FF14','#FFF500'],
+    Pastel: ['#FFD6E0','#E7C6FF','#C8E7FF','#CDEAC0','#FFF1B6'],
+    Earth: ['#5F4B32','#8D6E63','#B08968','#DDB892','#E6CCB2'],
+    Cyber: ['#0B0F19','#6C2EFF','#00E5FF','#FF2CDF','#D6FF00']
+  };
+
+  function loadPreset(name) {
+    const palette = presets[name];
+    if (!palette) return;
+    state.palette = [...palette];
+    const hsl = hexToHsl(palette[2]) || hexToHsl(palette[0]);
+    if (hsl) Object.assign(state, hsl);
+    state.source = 'preset';
+    renderAll();
+    toast(`โหลดพรีเซ็ต ${name} แล้ว`);
+  }
+
+  // =========================
+  // localStorage
+  // =========================
+  function getSaved() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch { return []; }
+  }
+
+  function saveCurrentPalette() {
+    const saved = getSaved();
+    const item = {
+      id: (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)),
+      createdAt: new Date().toISOString(),
+      h: state.h, s: state.s, l: state.l,
+      mode: state.mode,
+      palette: [...state.palette]
+    };
+    saved.unshift(item);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved.slice(0, 30)));
+    renderSaved();
+    toast('💾 บันทึก Palette แล้ว');
+  }
+
+  function deleteSaved(id) {
+    const next = getSaved().filter(x => x.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    renderSaved();
+    toast('ลบ Palette แล้ว');
+  }
+
+  function loadSaved(id) {
+    const item = getSaved().find(x => x.id === id);
+    if (!item) return;
+    state.h = item.h; state.s = item.s; state.l = item.l;
+    state.mode = item.mode || 'analogous';
+    state.palette = Array.isArray(item.palette) ? [...item.palette] : [];
+    state.source = 'saved';
+    renderAll();
+    toast('โหลด Palette ที่บันทึกแล้ว');
+  }
+
+  // =========================
+  // แชร์ URL Base64
+  // =========================
+  function encodeState() {
+    const payload = {
+      h: state.h, s: state.s, l: state.l,
+      mode: state.mode, palette: state.palette
+    };
+    const json = JSON.stringify(payload);
+    const bytes = new TextEncoder().encode(json);
+    let binary = '';
+    bytes.forEach(b => binary += String.fromCharCode(b));
+    return btoa(binary);
+  }
+
+  function decodeState(raw) {
+    try {
+      const binary = atob(raw);
+      const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch {
+      return null;
+    }
+  }
+
+  function restoreFromHash() {
+    const match = location.hash.match(/^#p=(.+)$/);
+    if (!match) return false;
+    const data = decodeState(match[1]);
+    if (!data) return false;
+
+    if (typeof data.h === 'number') state.h = wrapHue(data.h);
+    if (typeof data.s === 'number') state.s = clamp(data.s, 0, 100);
+    if (typeof data.l === 'number') state.l = clamp(data.l, 0, 100);
+    if (data.mode && harmonies[data.mode]) state.mode = data.mode;
+    if (Array.isArray(data.palette) && data.palette.length === 5) {
+      state.palette = data.palette.filter(x => /^#[0-9a-fA-F]{6}$/.test(x));
+      if (state.palette.length !== 5) generatePalette();
+      else state.source = 'shared';
+    } else {
+      generatePalette();
+    }
+    return true;
+  }
+
+  function getShareUrl() {
+    const base = location.href.split('#')[0];
+    return `${base}#p=${encodeState()}`;
+  }
+
+  function updateHashSilently() {
+    const hash = `#p=${encodeState()}`;
+    if (history.replaceState) history.replaceState(null, '', hash);
+  }
+
+  // =========================
+  // Clipboard + Toast
+  // =========================
+  async function copyText(text, message = 'Copied!') {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    toast(message);
+  }
+
+  let toastTimer;
+  function toast(message) {
+    const el = $('toast');
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1650);
+  }
+
+  // =========================
+  // Render
+  // =========================
+  function renderControls() {
+    $('hueRange').value = state.h;
+    $('satRange').value = state.s;
+    $('lightRange').value = state.l;
+    $('hueValue').textContent = `${state.h}°`;
+    $('satValue').textContent = `${state.s}%`;
+    $('lightValue').textContent = `${state.l}%`;
+
+    const hex = hslToHex(state.h, state.s, state.l).toUpperCase();
+    $('hexInput').value = hex;
+    $('baseSwatch').style.background = hex;
+
+    // slider gradients
+    $('satRange').style.background = `linear-gradient(90deg,hsl(${state.h} 0% ${state.l}%),hsl(${state.h} 100% ${state.l}%))`;
+    $('lightRange').style.background = `linear-gradient(90deg,#000,hsl(${state.h} ${state.s}% 50%),#fff)`;
+
+    // wheel marker
+    const angle = (state.h - 90) * Math.PI / 180;
+    const r = 43;
+    const x = 50 + Math.cos(angle) * r;
+    const y = 50 + Math.sin(angle) * r;
+    $('wheelMarker').style.left = `${x}%`;
+    $('wheelMarker').style.top = `${y}%`;
+    $('wheelMarker').style.background = `hsl(${state.h} ${state.s}% ${state.l}%)`;
+  }
+
+  function renderColorValues() {
+    const hex = hslToHex(state.h, state.s, state.l).toUpperCase();
+    const rgb = hexToRgb(hex);
+    $('hexValue').textContent = hex;
+    $('rgbValue').textContent = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+    $('hslValue').textContent = `hsl(${state.h}, ${state.s}%, ${state.l}%)`;
+  }
+
+  function renderPalette() {
+    const strip = $('paletteStrip');
+    strip.innerHTML = '';
+    state.palette.forEach((hex, index) => {
+      const cell = document.createElement('button');
+      cell.className = 'palette-cell rounded-2xl';
+      cell.style.background = hex;
+      cell.setAttribute('aria-label', `คัดลอก ${hex}`);
+      const txt = readableText(hex);
+      cell.innerHTML = `<span class="hex-label" style="color:${txt};background:${txt === '#ffffff' ? 'rgba(0,0,0,.23)' : 'rgba(255,255,255,.32)'}">${hex.toUpperCase()}</span>`;
+      cell.addEventListener('click', () => copyText(hex.toUpperCase(), 'Copied!'));
+      strip.appendChild(cell);
+    });
+    $('modeBadge').textContent = state.source === 'generated' ? state.mode : `${state.source} · ${state.mode}`;
+  }
+
+  function renderHarmonyButtons() {
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mode === state.mode);
+    });
+  }
+
+  function renderShades() {
+    const el = $('shadeStrip');
+    el.innerHTML = '';
+    const levels = [94,86,78,70,62,54,46,38,30,22,14];
+    levels.forEach((l, i) => {
+      const hex = hslToHex(state.h, state.s, l);
+      const b = document.createElement('button');
+      b.className = 'h-24 md:h-28 rounded-xl relative overflow-hidden transition hover:-translate-y-1';
+      b.style.background = hex;
+      b.title = hex.toUpperCase();
+      b.setAttribute('aria-label', `คัดลอก shade ${hex}`);
+      b.innerHTML = `<span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[10px] mono px-1.5 py-0.5 rounded" style="color:${readableText(hex)}">${i === 5 ? '✓' : ''}</span>`;
+      b.addEventListener('click', () => copyText(hex.toUpperCase(), `✓ ${hex.toUpperCase()}`));
+      el.appendChild(b);
+    });
+  }
+
+  function wcagHTML(ratio) {
+    const aa = ratio >= 4.5;
+    const aaa = ratio >= 7;
+    return `<span class="${aa ? 'wcag-pass' : 'wcag-fail'}">AA ${aa ? '✓' : '✗'}</span>
+            <span class="mx-1" style="color:var(--muted)">·</span>
+            <span class="${aaa ? 'wcag-pass' : 'wcag-fail'}">AAA ${aaa ? '✓' : '✗'}</span>`;
+  }
+
+  function renderContrast() {
+    const base = hslToHex(state.h, state.s, state.l);
+    const white = getContrastRatio(base, '#ffffff');
+    const black = getContrastRatio(base, '#000000');
+    $('whiteRatio').textContent = white.toFixed(2) + ':1';
+    $('blackRatio').textContent = black.toFixed(2) + ':1';
+    $('whiteStatus').innerHTML = wcagHTML(white);
+    $('blackStatus').innerHTML = wcagHTML(black);
+    $('whiteTextPreview').style.background = base;
+    $('blackTextPreview').style.background = base;
+  }
+
+  function renderPreview() {
+    const p = state.palette;
+    const root = $('uiPreview');
+    root.innerHTML = `
+      <article class="rounded-3xl p-5 md:p-6 min-h-[260px] shadow-xl" style="background:${p[0]};color:${readableText(p[0])}">
+        <div class="mono text-xs opacity-70">COLOR 1 · ${p[0].toUpperCase()}</div>
+        <h4 class="mt-7 text-2xl font-extrabold">Creative Workspace</h4>
+        <p class="mt-2 text-sm opacity-80">ตัวอย่างการนำ palette ไปใช้กับ card, button และ status badge</p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <button class="rounded-xl px-4 py-2.5 font-bold shadow" style="background:${p[2]};color:${readableText(p[2])}">Primary Action</button>
+          <button class="rounded-xl px-4 py-2.5 font-semibold border" style="background:${p[1]};color:${readableText(p[1])};border-color:${p[4]}">Secondary</button>
+        </div>
+      </article>
+      <div class="grid grid-cols-2 gap-3">
+        ${p.slice(1).map((hex, i) => `
+          <div class="rounded-3xl p-4 min-h-[124px] flex flex-col justify-between" style="background:${hex};color:${readableText(hex)}">
+            <span class="text-xs mono opacity-70">COLOR ${i + 2}</span>
+            <strong class="mono text-sm">${hex.toUpperCase()}</strong>
+          </div>`).join('')}
+      </div>`;
+  }
+
+  function exportContent(type) {
+    const p = state.palette.map(x => x.toUpperCase());
+    switch(type) {
+      case 'tailwind':
+        return `// tailwind.config.js
+module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        ctt: {
+          1: '${p[0]}',
+          2: '${p[1]}',
+          3: '${p[2]}',
+          4: '${p[3]}',
+          5: '${p[4]}'
+        }
+      }
+    }
+  }
+}`;
+      case 'json':
+        return JSON.stringify({
+          name: 'Color Theme Thai Palette',
+          colors: p
+        }, null, 2);
+      case 'scss':
+        return p.map((hex, i) => `$color-${i + 1}: ${hex};`).join('\n');
+      case 'css':
+      default:
+        return `:root {
+${p.map((hex, i) => `  --color-${i + 1}: ${hex};`).join('\n')}
+}`;
+    }
+  }
+
+  function renderExport() {
+    $('exportCode').textContent = exportContent(state.exportType);
+    document.querySelectorAll('.export-tab').forEach(b => {
+      b.classList.toggle('active', b.dataset.type === state.exportType);
+    });
+  }
+
+  function renderShare() {
+    const url = getShareUrl();
+    $('shareLink').value = url;
+    updateHashSilently();
+  }
+
+  function renderSaved() {
+    const saved = getSaved();
+    $('savedCount').textContent = `${saved.length} รายการ`;
+    $('savedTitle').textContent = `⭐ รายการที่บันทึกไว้ (${saved.length})`;
+    const list = $('savedList');
+
+    if (!saved.length) {
+      list.innerHTML = `<div class="glass-soft rounded-2xl p-5 text-sm text-center" style="color:var(--muted)">ยังไม่มี Palette ที่บันทึก — กด 💾 บันทึก Palette เพื่อเพิ่ม</div>`;
+      return;
+    }
+
+    list.innerHTML = '';
+    saved.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'saved-row glass-soft rounded-2xl p-3 border';
+      row.innerHTML = `
+        <div class="flex gap-1 h-10">
+          ${item.palette.map(c => `<div class="flex-1 first:rounded-l-lg last:rounded-r-lg" style="background:${c}"></div>`).join('')}
+        </div>
+        <div class="flex items-center justify-between mt-3 gap-3">
+          <div class="min-w-0">
+            <div class="mono text-xs truncate">${(item.mode || 'palette').toUpperCase()}</div>
+            <div class="text-[11px] mt-1" style="color:var(--muted)">${new Date(item.createdAt).toLocaleString('th-TH')}</div>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button class="load-saved ghost-btn rounded-lg px-3 py-2 text-xs" data-id="${item.id}">โหลด</button>
+            <button class="delete-saved ghost-btn rounded-lg px-3 py-2 text-xs" data-id="${item.id}" aria-label="ลบ Palette">ลบ</button>
+          </div>
+        </div>`;
+      list.appendChild(row);
+    });
+
+    list.querySelectorAll('.load-saved').forEach(b => b.addEventListener('click', () => loadSaved(b.dataset.id)));
+    list.querySelectorAll('.delete-saved').forEach(b => b.addEventListener('click', () => deleteSaved(b.dataset.id)));
+  }
+
+  function renderAll() {
+    if (!state.palette.length) generatePalette();
+    renderControls();
+    renderColorValues();
+    renderPalette();
+    renderHarmonyButtons();
+    renderShades();
+    renderContrast();
+    renderPreview();
+    renderExport();
+    renderShare();
+    renderSaved();
+  }
+
+  // =========================
+  // สร้างองค์ประกอบ UI แบบ dynamic
+  // =========================
+  function buildDynamicUI() {
+    const chips = [
+      'โทนชมพู ละมุน','ม่วง เรียบหรู','เขียว ธรรมชาติ','ฟ้า สดชื่น',
+      'แดง จัดจ้าน','พีช หวาน','น้ำเงิน ลึก','ทอง หรูหรา',
+      'วินเทจ อบอุ่น','พาสเทล นุ่ม','คอรัล สด','ลาเวนเดอร์ อ่อน'
+    ];
+    $('suggestionChips').innerHTML = chips.map(t => `<button class="chip rounded-full px-3 py-1.5 text-xs" data-prompt="${t}">${t}</button>`).join('');
+    document.querySelectorAll('[data-prompt]').forEach(btn => btn.addEventListener('click', () => {
+      $('promptInput').value = btn.dataset.prompt;
+      const c = interpretPrompt(btn.dataset.prompt);
+      setBaseColor(c.h, c.s, c.l);
+    }));
+
+    const labels = {
+      complementary: 'Complementary',
+      analogous: 'Analogous',
+      triadic: 'Triadic',
+      'split comp': 'Split Comp',
+      tetradic: 'Tetradic',
+      monochromatic: 'Monochromatic'
+    };
+    $('harmonyModes').innerHTML = Object.keys(harmonies).map(mode =>
+      `<button class="mode-btn ghost-btn rounded-xl px-3 py-3 text-xs md:text-sm font-semibold transition" data-mode="${mode}">${labels[mode]}</button>`
+    ).join('');
+    document.querySelectorAll('.mode-btn').forEach(btn => btn.addEventListener('click', () => {
+      state.mode = btn.dataset.mode;
+      generatePalette();
+      renderAll();
+    }));
+
+    $('presetButtons').innerHTML = Object.keys(presets).map(name => `
+      <button class="preset-btn ghost-btn rounded-xl px-3 py-3 text-xs font-semibold transition" data-preset="${name}">
+        <span class="block h-2 rounded-full mb-2" style="background:linear-gradient(90deg,${presets[name].join(',')})"></span>${name}
+      </button>`).join('');
+    document.querySelectorAll('[data-preset]').forEach(btn => btn.addEventListener('click', () => loadPreset(btn.dataset.preset)));
+
+    const exportTypes = [['css','CSS'],['tailwind','Tailwind'],['json','JSON'],['scss','SCSS']];
+    $('exportTabs').innerHTML = exportTypes.map(([type,label]) => `
+      <button class="export-tab mode-btn ghost-btn rounded-xl px-4 py-2 text-sm font-semibold transition" data-type="${type}">${label}</button>`
+    ).join('');
+    document.querySelectorAll('.export-tab').forEach(btn => btn.addEventListener('click', () => {
+      state.exportType = btn.dataset.type;
+      renderExport();
+    }));
+  }
+
+  // =========================
+  // Wheel interaction
+  // =========================
+  function hueFromPointer(event) {
+    const wheel = $('colorWheel');
+    const rect = wheel.getBoundingClientRect();
+    const clientX = event.touches ? event.touches[0].clientX : event.clientX;
+    const clientY = event.touches ? event.touches[0].clientY : event.clientY;
+    const x = clientX - (rect.left + rect.width / 2);
+    const y = clientY - (rect.top + rect.height / 2);
+    let deg = Math.atan2(y, x) * 180 / Math.PI + 90;
+    deg = wrapHue(deg);
+    setBaseColor(deg, state.s, state.l);
+  }
+
+  let wheelDragging = false;
+  $('colorWheel').addEventListener('pointerdown', e => {
+    wheelDragging = true;
+    $('colorWheel').setPointerCapture?.(e.pointerId);
+    hueFromPointer(e);
+  });
+  $('colorWheel').addEventListener('pointermove', e => {
+    if (wheelDragging) hueFromPointer(e);
+  });
+  $('colorWheel').addEventListener('pointerup', () => wheelDragging = false);
+  $('colorWheel').addEventListener('pointercancel', () => wheelDragging = false);
+  $('colorWheel').addEventListener('keydown', e => {
+    if (['ArrowLeft','ArrowDown','ArrowRight','ArrowUp'].includes(e.key)) {
+      e.preventDefault();
+      const delta = (e.key === 'ArrowRight' || e.key === 'ArrowUp') ? 1 : -1;
+      setBaseColor(state.h + delta, state.s, state.l);
+    }
+  });
+
+  // =========================
+  // Event listeners
+  // =========================
+  ['hueRange','satRange','lightRange'].forEach(id => {
+    $(id).addEventListener('input', () => {
+      state.h = Number($('hueRange').value);
+      state.s = Number($('satRange').value);
+      state.l = Number($('lightRange').value);
+      generatePalette();
+      renderAll();
+    });
+  });
+
+  $('hexInput').addEventListener('input', (e) => {
+    let v = e.target.value.trim();
+    if (!v.startsWith('#')) v = '#' + v;
+    if (/^#[0-9a-fA-F]{6}$/.test(v)) {
+      const hsl = hexToHsl(v);
+      if (hsl) setBaseColor(hsl.h, hsl.s, hsl.l);
+    }
+  });
+
+  $('generateBtn').addEventListener('click', () => {
+    const c = interpretPrompt($('promptInput').value);
+    setBaseColor(c.h, c.s, c.l);
+    toast('สร้าง Palette แล้ว ✨');
+  });
+
+  $('promptInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') $('generateBtn').click();
+  });
+
+  $('randomBtn').addEventListener('click', () => {
+    state.h = Math.floor(Math.random() * 361);
+    state.s = Math.floor(48 + Math.random() * 48);
+    state.l = Math.floor(38 + Math.random() * 30);
+    generatePalette();
+    renderAll();
+    toast('🎲 สุ่มสีใหม่แล้ว');
+  });
+
+  $('saveBtn').addEventListener('click', saveCurrentPalette);
+
+  document.querySelectorAll('.copy-value').forEach(btn => btn.addEventListener('click', () => {
+    const type = btn.dataset.copyValue;
+    const map = {
+      hex: $('hexValue').textContent,
+      rgb: $('rgbValue').textContent,
+      hsl: $('hslValue').textContent
+    };
+    copyText(map[type], 'Copied!');
+  }));
+
+  $('copyShareBtn').addEventListener('click', () => copyText(getShareUrl(), '✅ คัดลอกลิงก์แล้ว!'));
+  $('lineShareBtn').addEventListener('click', () => {
+    const url = encodeURIComponent(getShareUrl());
+    window.open(`https://social-plugins.line.me/lineit/share?url=${url}`, '_blank', 'noopener,noreferrer');
+  });
+  $('facebookShareBtn').addEventListener('click', () => {
+    const url = encodeURIComponent(getShareUrl());
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank', 'noopener,noreferrer');
+  });
+
+  $('copyExportBtn').addEventListener('click', () => copyText(exportContent(state.exportType), `คัดลอก ${state.exportType.toUpperCase()} แล้ว`));
+
+  // =========================
+  // Theme
+  // =========================
+  function applyTheme(theme) {
+    const dark = theme !== 'light';
+    document.documentElement.classList.toggle('dark', dark);
+    $('themeToggle').textContent = dark ? '☀️' : '🌙';
+    localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+  }
+
+  $('themeToggle').addEventListener('click', () => {
+    const isDark = document.documentElement.classList.contains('dark');
+    applyTheme(isDark ? 'light' : 'dark');
+  });
+
+  // =========================
+  // เริ่มต้นแอป
+  // =========================
+  buildDynamicUI();
+  const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+  applyTheme(savedTheme);
+  if (!restoreFromHash()) generatePalette();
+  renderAll();
+
+  window.addEventListener('hashchange', () => {
+    if (restoreFromHash()) renderAll();
+  });
+
+  // expose utility namesตามสเปกไว้สำหรับตรวจสอบใน console
+  window.CTT = { hslToHex, hexToHsl, hexToRgb, getContrastRatio, getLuminance };
+})();
+</script>
+</body>
+</html>
